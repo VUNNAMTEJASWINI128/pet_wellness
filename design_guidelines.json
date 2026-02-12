@@ -1,0 +1,151 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "heading": "Fredoka, sans-serif",
+        "body": "Manrope, sans-serif"
+      },
+      "instructions": "Import fonts from Google Fonts: https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Manrope:wght@200..800&display=swap",
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.1]",
+        "h2": "text-4xl md:text-5xl font-semibold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-medium",
+        "body": "text-lg leading-relaxed text-muted-foreground",
+        "caption": "text-sm font-medium uppercase tracking-widest text-primary/80"
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#2A9D8F",
+          "foreground": "#FFFFFF",
+          "soft": "#E0F2F1"
+        },
+        "secondary": {
+          "DEFAULT": "#FF9F1C",
+          "foreground": "#FFFFFF",
+          "soft": "#FFF3E0"
+        },
+        "accent": {
+          "DEFAULT": "#FF6B6B",
+          "foreground": "#FFFFFF"
+        },
+        "background": {
+          "DEFAULT": "#FDFBF7",
+          "paper": "#FFFFFF"
+        },
+        "text": {
+          "DEFAULT": "#2D3436",
+          "muted": "#636E72"
+        }
+      },
+      "tailwind_config_extension": {
+        "colors": {
+          "brand": {
+            "teal": "#2A9D8F",
+            "orange": "#FF9F1C",
+            "coral": "#FF6B6B",
+            "cream": "#FDFBF7",
+            "charcoal": "#2D3436"
+          }
+        }
+      }
+    },
+    "visual_enhancers": {
+      "radius": {
+        "default": "rounded-2xl",
+        "button": "rounded-full",
+        "card": "rounded-3xl"
+      },
+      "shadows": {
+        "soft": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+        "hover": "shadow-[0_8px_30px_rgb(0,0,0,0.12)]",
+        "button": "shadow-[0_4px_14px_0_rgba(42,157,143,0.39)]"
+      },
+      "glassmorphism": "bg-white/70 backdrop-blur-xl border border-white/20 shadow-sm"
+    }
+  },
+  "components": {
+    "Button": {
+      "styles": "rounded-full px-8 py-6 font-bold transition-all hover:scale-105 active:scale-95 shadow-button",
+      "variants": {
+        "primary": "bg-brand-teal text-white hover:bg-brand-teal/90",
+        "secondary": "bg-brand-orange text-white hover:bg-brand-orange/90",
+        "outline": "border-2 border-brand-teal text-brand-teal hover:bg-brand-teal/10"
+      }
+    },
+    "Card": {
+      "styles": "bg-white rounded-3xl p-8 shadow-soft border border-stone-100 hover:shadow-hover transition-all duration-300 hover:-translate-y-1"
+    },
+    "Navbar": {
+      "styles": "fixed top-4 left-4 right-4 z-50 rounded-full px-6 py-4 flex items-center justify-between transition-all duration-300",
+      "variant": "glassmorphism"
+    },
+    "Section": {
+      "styles": "py-24 md:py-32 px-6 relative overflow-hidden"
+    }
+  },
+  "layout_strategies": {
+    "hero": {
+      "type": "asymmetric_split",
+      "description": "Left side text content with large playful typography. Right side organic shape mask image.",
+      "classes": "grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[90vh]"
+    },
+    "features": {
+      "type": "bento_grid",
+      "description": "Playful bento grid with varying card sizes and pastel backgrounds.",
+      "classes": "grid grid-cols-1 md:grid-cols-3 gap-6"
+    },
+    "testimonials": {
+      "type": "masonry_horizontal",
+      "description": "Horizontal scrolling cards with large avatars.",
+      "classes": "flex gap-6 overflow-x-auto pb-12 snap-x"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_main": {
+        "url": "https://images.unsplash.com/photo-1764660248995-24f8c70b8d06?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Happy Corgi in sunlight",
+        "usage": "Hero section right side image"
+      },
+      "feature_vet": {
+        "url": "https://images.unsplash.com/photo-1733783506192-653df6185a7d?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Vet examining cat",
+        "usage": "Services or Health Tracking feature card"
+      },
+      "feature_bonding": {
+        "url": "https://images.unsplash.com/photo-1733783489145-f3d3ee7a9ccf?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Owner petting cat",
+        "usage": "Community or Bonding feature card"
+      },
+      "feature_activity": {
+        "url": "https://images.unsplash.com/photo-1763569673263-cbce1f0598f2?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Dog sniffing ground",
+        "usage": "Activity tracking feature"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Rounded, stroke-width-2"
+    }
+  },
+  "instructions_to_main_agent": [
+    "INSTALL FONTS: Add the Google Fonts link to the <head> of index.html immediately.",
+    "THEME SETUP: Update tailwind.config.js to include the 'brand' colors and 'Fredoka'/'Manrope' font families.",
+    "NO DEFAULT SHADCN: Do not use the default Shadcn 'slate' look. Override with the 'brand-teal' and 'brand-cream' palette.",
+    "ROUNDED CORNERS: Use 'rounded-3xl' for almost everything to keep it friendly and organic.",
+    "WHITESPACE: Use generous padding (py-24, py-32) between sections.",
+    "ANIMATION: Add 'hover:scale-105' to all interactive elements. Use 'framer-motion' for entrance animations if possible, or simple CSS transitions.",
+    "TESTING: Add data-testid to all buttons, inputs, and links (e.g., data-testid='hero-cta-button').",
+    "NAVBAR: Make the navbar floating (detached from top) and pill-shaped.",
+    "IMAGES: Use the provided Unsplash URLs. Do not use placeholders."
+  ],
+  "universal_guidelines": [
+    "Avoid generic 'AI slop' designs.",
+    "Do not use gradients for text.",
+    "Use glassmorphism for overlays.",
+    "Ensure high contrast for accessibility.",
+    "Use 'sonner' for toasts."
+  ]
+}
