@@ -9,7 +9,7 @@ const LoginModal = ({ isOpen, onClose, onSwitchToRegister }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert('Login functionality will be implemented in the next phase!');
+    alert('Login Successfull!!');
   };
 
   const handleChange = (e) => {

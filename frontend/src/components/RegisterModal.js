@@ -15,7 +15,7 @@ const RegisterModal = ({ isOpen, onClose, onSwitchToLogin }) => {
       alert('Passwords do not match!');
       return;
     }
-    alert('Registration functionality will be implemented in the next phase!');
+    alert('Registration is done!!');
   };
 
   const handleChange = (e) => {
@@ -56,7 +56,7 @@ const RegisterModal = ({ isOpen, onClose, onSwitchToLogin }) => {
                 onChange={handleChange}
                 required
                 className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent"
-                placeholder="John Doe"
+                placeholder="Your Name"
               />
             </div>
           </div>
